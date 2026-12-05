@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب بحث — مكتبة أُفق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، مرتب، ودّي — مكتبة جامعية
+   IDEA: بطاقة طلب استعارة من مكتبة، ورق مسطّر وختم
+   PICTURE: الاستمارة نفسها بعمود واحد على بطاقة ورقية
+   COLOUR+TYPE: أخضر زيتوني غامق + ورق أبيض مكسور + حبري بني، كوفي للعناوين ونسخ للنص
+   LAYOUT: عنوان صغير، البطاقة بالوسط، ملخص وزر واتساب بالأخير */
+:root{color-scheme:light dark;--bg:light-dark(#eef0ea,#15190f);--paper:light-dark(#fffdf8,#1f241a);--ink:light-dark(#22261c,#ecefe4);--muted:light-dark(#646b5a,#a8b09a);--line:light-dark(#d9dccf,#353c2c);--brand:light-dark(#3d5a2a,#9fc07f);--brand-ink:light-dark(#fff,#13180c);--accent:light-dark(#8a5a2b,#d7a36c);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
+h1,h2,legend,label,.btn{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.seal{flex:none;width:64px;height:64px}
+.head h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+.head p{margin:4px 0 0;color:var(--muted);font-size:16px}
+</style>
+<header class="wrap" style="padding-bottom:0">
+  <div class="head">
+    <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="var(--brand)"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="var(--brand-ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M18 40c4-2 9-2 14 0V22c-5-2-10-2-14 0zM46 40c-4-2-9-2-14 0V22c5-2 10-2 14 0z" fill="var(--brand-ink)" opacity=".95"/>
+      <path d="M14 46h36" stroke="var(--brand-ink)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>استمارة طلب بحث</h1>
+      <p>مكتبة أُفق · املي المعلومات ونرجعلك بالسعر على الواتساب</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.35);background-image:repeating-linear-gradient(to bottom,transparent 0 37px,color-mix(in srgb,var(--line) 45%,transparent) 37px 38px)}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-size:20px;font-weight:800;color:var(--brand);padding:0;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+legend span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:15px}
+.f{margin-bottom:16px}
+label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+label .req{color:var(--accent)}
+label small{font-weight:500;color:var(--muted)}
+input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,.chip input:focus-visible+span,.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px;border-color:var(--brand)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:15px;transition:background .15s,border-color .15s}
+.chip input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.bad input,.bad select,.bad textarea,.bad .chip span{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;margin-top:4px;display:none}
+.bad .msg{display:block}
+</style>
+<main class="wrap" style="padding-top:0">
+<form class="card" id="form" novalidate>
+
+  <fieldset>
+    <legend><span>١</span>معلومات الطالب</legend>
+    <div class="f" data-req>
+      <label for="name">الاسم الثلاثي <span class="req">*</span></label>
+      <input type="text" id="name" autocomplete="name">
+      <div class="msg">اكتب اسمك</div>
+    </div>
+    <div class="f" data-req>
+      <label for="phone">رقم الواتساب <span class="req">*</span></label>
+      <input type="tel" id="phone" inputmode="tel" placeholder="07xxxxxxxxx" dir="ltr" style="text-align:right">
+      <div class="msg">اكتب رقم صحيح يبدي بـ 07 (١١ رقم)</div>
+    </div>
+    <div class="row">
+      <div class="f" data-req>
+        <label for="uni">الجامعة <span class="req">*</span></label>
+        <input type="text" id="uni">
+        <div class="msg">اكتب جامعتك</div>
+      </div>
+      <div class="f" data-req>
+        <label for="college">الكلية <span class="req">*</span></label>
+        <input type="text" id="college">
+        <div class="msg">اكتب كليتك</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="f">
+        <label for="dept">القسم</label>
+        <input type="text" id="dept">
+      </div>
+      <div class="f">
+        <label for="stage">المرحلة</label>
+        <select id="stage">
+          <option value="">اختر</option>
+          <option>الأولى</option><option>الثانية</option><option>الثالثة</option>
+          <option>الرابعة</option><option>الخامسة</option><option>السادسة</option>
+          <option>دراسات عليا</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span>٢</span>تفاصيل البحث</legend>
+    <div class="f" data-req data-group="type">
+      <label>نوع الخدمة <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="type" value="بحث"><span>بحث</span></label>
+        <label class="chip"><input type="radio" name="type" value="تقرير"><span>تقرير</span></label>
+        <label class="chip"><input type="radio" name="type" value="بحث تخرج"><span>بحث تخرج</span></label>
+        <label class="chip"><input type="radio" name="type" value="سمنار"><span>سمنار</span></label>
+        <label class="chip"><input type="radio" name="type" value="أخرى"><span>أخرى</span></label>
+      </div>
+      <div class="msg">اختار نوع الخدمة</div>
+    </div>
+    <div class="f" data-req>
+      <label for="title">عنوان البحث أو الموضوع <span class="req">*</span></label>
+      <input type="text" id="title" placeholder="إذا ما عندك عنوان، اكتب الموضوع ونقترح عليك">
+      <div class="msg">اكتب العنوان أو الموضوع</div>
+    </div>
+    <div class="row">
+      <div class="f">
+        <label for="pages">عدد الصفحات <small>(تقريبي)</small></label>
+        <input type="number" id="pages" min="1" inputmode="numeric">
+      </div>
+      <div class="f">
+        <label for="lang">لغة البحث</label>
+        <select id="lang"><option>عربي</option><option>إنكليزي</option></select>
+      </div>
+    </div>
+    <div class="f">
+      <label for="prof">شروط الأستاذ <small>(إذا موجودة)</small></label>
+      <textarea id="prof" placeholder="مثلاً: عدد مصادر معيّن، نوع خط، توثيق APA…"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span>٣</span>تفاصيل الطلب</legend>
+    <div class="f" data-req data-group="count">
+      <label>عدد الطلاب المشتركين بالبحث <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="count" value="1"><span>طالب واحد</span></label>
+        <label class="chip"><input type="radio" name="count" value="2"><span>٢</span></label>
+        <label class="chip"><input type="radio" name="count" value="3"><span>٣</span></label>
+        <label class="chip"><input type="radio" name="count" value="4"><span>٤</span></label>
+        <label class="chip"><input type="radio" name="count" value="5 أو أكثر"><span>٥ أو أكثر</span></label>
+      </div>
+      <div class="msg">اختار عدد الطلاب</div>
+    </div>
+    <div class="f" data-req data-group="deliver">
+      <label>المطلوب <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="deliver" value="Word فقط"><span>Word فقط</span></label>
+        <label class="chip"><input type="radio" name="deliver" value="Word + برزنتيشن"><span>Word + برزنتيشن</span></label>
+      </div>
+      <div class="msg">اختار المطلوب</div>
+    </div>
+    <div class="f">
+      <label for="due">موعد التسليم</label>
+      <input type="date" id="due">
+    </div>
+    <div class="f">
+      <label for="files">عندك ملف أو صورة تعليمات؟</label>
+      <select id="files"><option value="">لا</option><option>نعم، راح أرسلها بالواتساب</option></select>
+      <p class="hint">الملفات والصور ترسلها بنفس محادثة الواتساب بعد ما ترسل الطلب.</p>
+    </div>
+  </fieldset>
+
+  <fieldset style="margin-bottom:10px">
+    <legend><span>٤</span>آخر شي</legend>
+    <div class="f">
+      <label for="src">منين عرفت بينا؟</label>
+      <select id="src">
+        <option value="">اختر</option>
+        <option>إنستگرام</option><option>تليگرام</option><option>فيسبوك</option>
+        <option>صديق</option><option>الكارت</option><option>غير مكان</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="notes">ملاحظات</label>
+      <textarea id="notes"></textarea>
+    </div>
+  </fieldset>
+
+  <button class="btn primary" type="submit">راجع الطلب</button>
+</form>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:14px;border:0;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
+.primary{background:var(--brand);color:var(--brand-ink);width:100%}
+.wa{background:#1f8f4e;color:#fff;width:100%}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#review{display:none;margin-top:22px}
+#review.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#review h2{font-size:22px;margin:0 0 12px;color:var(--brand)}
+.sum{list-style:none;margin:0 0 18px;padding:0}
+.sum li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sum b{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:14px;color:var(--muted);font-weight:700}
+@media(max-width:600px){.sum li{grid-template-columns:minmax(0,1fr);gap:0}}
+.acts{display:grid;gap:10px}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}
+.acts2 .btn{flex:1 1 160px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}
+</style>
+<section class="card" id="review" aria-live="polite">
+  <h2>راجع طلبك</h2>
+  <ul class="sum" id="sum"></ul>
+  <div class="acts">
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+    <div class="acts2">
+      <button class="btn ghost" type="button" id="copy">انسخ الطلب</button>
+      <button class="btn ghost" type="button" id="edit">عدّل</button>
+    </div>
+  </div>
+  <p class="note" id="note">إذا ما انفتح الواتساب، انسخ الطلب وأرسله على الرقم 07746120792</p>
+</section>
+<p class="foot">مكتبة أُفق · @afq.uni · واتساب 07746120792</p>
+</main>
+
+<script>
+{
+const WA = "9647746120792";
+const $ = s => document.querySelector(s);
+const form = $("#form"), review = $("#review");
+const val = id => ($("#" + id).value || "").trim();
+const radio = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+let text = "";
+
+const fields = () => [
+  ["الاسم", val("name")],
+  ["الواتساب", val("phone")],
+  ["الجامعة", val("uni")],
+  ["الكلية", val("college")],
+  ["القسم", val("dept")],
+  ["المرحلة", val("stage")],
+  ["نوع الخدمة", radio("type")],
+  ["العنوان / الموضوع", val("title")],
+  ["عدد الصفحات", val("pages")],
+  ["اللغة", val("lang")],
+  ["شروط الأستاذ", val("prof")],
+  ["عدد الطلاب", radio("count")],
+  ["المطلوب", radio("deliver")],
+  ["موعد التسليم", val("due")],
+  ["ملفات تعليمات", val("files")],
+  ["منين عرفنا", val("src")],
+  ["ملاحظات", val("notes")]
+];
+
+function check(){
+  let first = null;
+  form.querySelectorAll("[data-req]").forEach(f => {
+    let ok;
+    if (f.dataset.group) ok = !!radio(f.dataset.group);
+    else {
+      const inp = f.querySelector("input,select,textarea");
+      ok = inp.value.trim() !== "";
+      if (inp.id === "phone") ok = /^07\d{9}$/.test(inp.value.replace(/[\s-]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+    }
+    f.classList.toggle("bad", !ok);
+    if (!ok && !first) first = f;
+  });
+  if (first) { first.scrollIntoView({behavior:"smooth", block:"center"}); const i = first.querySelector("input,select,textarea"); if (i) i.focus({preventScroll:true}); }
+  return !first;
+}
+
+form.addEventListener("input", e => { const f = e.target.closest("[data-req]"); if (f) f.classList.remove("bad"); });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!check()) return;
+  const list = fields().filter(([, v]) => v);
+  const ul = $("#sum"); ul.textContent = "";
+  list.forEach(([k, v]) => {
+    const li = document.createElement("li");
+    const b = document.createElement("b"); b.textContent = k;
+    const s = document.createElement("span"); s.textContent = v;
+    li.append(b, s); ul.append(li);
+  });
+  text = "السلام عليكم، طلب بحث جديد من استمارة مكتبة أُفق 📚\n\n" + list.map(([k, v]) => `▪️ ${k}: ${v}`).join("\n");
+  $("#wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+  review.classList.add("on");
+  review.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+$("#edit").addEventListener("click", () => { review.classList.remove("on"); form.scrollIntoView({behavior:"smooth"}); });
+
+$("#copy").addEventListener("click", async () => {
+  const btn = $("#copy");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "انتسخ ✓"; }
+  catch (err) { btn.textContent = "ما انتسخ، حدد النص يدوياً"; }
+  setTimeout(() => { btn.textContent = "انسخ الطلب"; }, 2500);
+});
+}
+</script>
+</body>
+</html>
